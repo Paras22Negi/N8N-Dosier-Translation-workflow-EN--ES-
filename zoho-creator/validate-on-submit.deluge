@@ -1,0 +1,53 @@
+// Zoho Creator workflow: "triggerTranslation" — On Validate (record event: on add)
+// Form: Document_Translation_En_Es
+// Rejects the submission unless the pasted link resolves to a WorkDrive file the app can actually read.
+
+wdLink = input.WorkDrive_Link;
+fileId = "";
+if(wdLink.contains("/file/") || wdLink.contains("/writer/open/") || wdLink.contains("/external/"))
+{
+	// 1. Drop query string / fragment (e.g. ?branch=..., #...)
+	cleanLink = wdLink;
+	if(cleanLink.contains("?"))
+	{
+		cleanLink = cleanLink.toList("?").get(0);
+	}
+	if(cleanLink.contains("#"))
+	{
+		cleanLink = cleanLink.toList("#").get(0);
+	}
+	// 2. Last path segment is the file id (tolerate a trailing slash)
+	parts = cleanLink.toList("/");
+	pSize = parts.size();
+	fileId = parts.get(pSize - 1);
+	if(fileId == "")
+	{
+		fileId = parts.get(pSize - 2);
+	}
+}
+if(fileId == "")
+{
+	alert "Invalid link. Paste a valid WorkDrive or Writer link.";
+	cancel submit;
+}
+else
+{
+	// 3. Confirm the file is reachable with the app's WorkDrive connection
+	detailUrl = "https://www.zohoapis.com/workdrive/api/v1/files/" + fileId;
+	detailResponse = invokeurl
+	[
+		url :detailUrl
+		type :GET
+		connection:"workdrive_conn"
+	];
+	if(detailResponse.containsKey("errors"))
+	{
+		alert "File not accessible. Ensure the file is in the translation workspace folder and shared with the team.";
+		cancel submit;
+	}
+	else
+	{
+		input.Translation_Status = "Processing";
+		input.Submitted_At = zoho.currenttime;
+	}
+}

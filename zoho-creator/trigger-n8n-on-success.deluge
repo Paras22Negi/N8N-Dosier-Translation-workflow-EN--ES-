@@ -1,0 +1,41 @@
+// Zoho Creator workflow — On Success (record event: on add)
+// Form: Document_Translation_En_Es
+// Hands the validated record to n8n. n8n downloads the file itself with its own WorkDrive credentials,
+// so no file content passes through Creator.
+
+n8nUrl = "https://YOUR-N8N-HOST/webhook/YOUR-WEBHOOK-PATH";
+destinationFolder = input.Destination_Folder_ID;
+wdLink = input.WorkDrive_Link;
+fileId = "";
+if(wdLink.contains("/file/") || wdLink.contains("/writer/open/") || wdLink.contains("/external/"))
+{
+	cleanLink = wdLink;
+	if(cleanLink.contains("?"))
+	{
+		cleanLink = cleanLink.toList("?").get(0);
+	}
+	if(cleanLink.contains("#"))
+	{
+		cleanLink = cleanLink.toList("#").get(0);
+	}
+	parts = cleanLink.toList("/");
+	pSize = parts.size();
+	fileId = parts.get(pSize - 1);
+	if(fileId == "")
+	{
+		fileId = parts.get(pSize - 2);
+	}
+}
+payload = Map();
+payload.put("record_id",input.ID.toString());
+payload.put("file_id",fileId);
+payload.put("destination_folder",destinationFolder);
+payload.put("workdrive_link",wdLink);
+n8nResponse = invokeurl
+[
+	url :n8nUrl
+	type :POST
+	parameters:payload.toString()
+	headers:{"Content-Type":"application/json"}
+];
+info "n8n response: " + n8nResponse.toString();

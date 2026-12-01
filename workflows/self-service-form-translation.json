@@ -1,0 +1,1050 @@
+{
+  "name": "Form Translate",
+  "active": true,
+  "nodeCount": 34,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "connections": {
+    "Extract & Route": {
+      "main": [
+        [
+          {
+            "node": "Has Valid File?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Size": {
+      "main": [
+        [
+          {
+            "node": "Small Translate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Small Translate": {
+      "main": [
+        [
+          {
+            "node": "Reattach Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Chunks": {
+      "main": [
+        [
+          {
+            "node": "Chunk Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Large Translate": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Translations": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare File v2": {
+      "main": [
+        [
+          {
+            "node": "Upload to Zoho (Pass)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download DOCX": {
+      "main": [
+        [
+          {
+            "node": "Extract & Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4.1 Small": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Small Translate",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk Loop": {
+      "main": [
+        [
+          {
+            "node": "Merge Translations",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Large Translate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4.1 Large": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Large Translate",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reattach Data": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reattach Chunk Data": {
+      "main": [
+        [
+          {
+            "node": "Chunk Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Review": {
+      "main": [
+        [
+          {
+            "node": "Prepare File v2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Split Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Split Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Callback": {
+      "main": [
+        [
+          {
+            "node": "Create Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Reattach Chunk Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid File?": {
+      "main": [
+        [
+          {
+            "node": "If Size",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Review": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Merge Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Review": {
+      "main": [
+        [
+          {
+            "node": "Parse Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedup Guard": {
+      "main": [
+        [
+          {
+            "node": "Creator token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Download DOCX",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Glossary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Dedup Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Zoho (Pass)": {
+      "main": [
+        [
+          {
+            "node": "Prepare Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Comments": {
+      "main": [
+        [
+          {
+            "node": "Add Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Comments": {
+      "main": [
+        [
+          {
+            "node": "Webhook callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creator token": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt 4.1 (Review)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Reviewer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// EXTRACT & ROUTE — parses DOCX, extracts indexed paragraphs + context\n\nconst zlib = require(\"zlib\");\nconst items = $input.all();\nconst results = [];\n\nfunction findEOCD(buf) {\n  for (let i = buf.length - 22; i >= 0; i--) {\n    if (buf.readUInt32LE(i) === 0x06054b50) return i;\n  }\n  return -1;\n}\nfunction parseZip(buf) {\n  const eocd = findEOCD(buf);\n  if (eocd === -1) return null;\n  const cdOff = buf.readUInt32LE(eocd + 16);\n  const cnt = buf.readUInt16LE(eocd + 10);\n  const entries = [];\n  let p = cdOff;\n  for (let i = 0; i < cnt; i++) {\n    const cm = buf.readUInt16LE(p + 10);\n    const cs = buf.readUInt32LE(p + 20);\n    const nl = buf.readUInt16LE(p + 28);\n    const el = buf.readUInt16LE(p + 30);\n    const cl = buf.readUInt16LE(p + 32);\n    const lo = buf.readUInt32LE(p + 42);\n    const nm = buf.slice(p + 46, p + 46 + nl).toString(\"utf-8\");\n    entries.push({\n      name: nm,\n      compMethod: cm,\n      compSize: cs,\n      localOffset: lo,\n      cdOffset: p,\n      cdSize: 46 + nl + el + cl,\n    });\n    p += 46 + nl + el + cl;\n  }\n  return { entries, eocd, cdOffset: cdOff };\n}\nfunction extractFile(buf, e) {\n  const p = e.localOffset;\n  const nl = buf.readUInt16LE(p + 26);\n  const el = buf.readUInt16LE(p + 28);\n  const d = buf.slice(p + 30 + nl + el, p + 30 + nl + el + e.compSize);\n  if (e.compMethod === 8) return zlib.inflateRawSync(d);\n  return d;\n}\nfunction decodeEntities(s) {\n  return s\n    .replace(/&amp;/g, \"&\")\n    .replace(/&lt;/g, \"<\")\n    .replace(/&gt;/g, \">\")\n    .replace(/&quot;/g, '\"')\n    .replace(/&apos;/g, \"'\");\n}\n\n// Document type detection\nfunction detectDocType(texts) {\n  const joined = texts.slice(0, 50).join(\" \").toLowerCase();\n  if (joined.includes(\"stability\") && joined.includes(\"protocol\"))\n    return \"Stability Protocol and Report\";\n  if (joined.includes(\"stability\") && joined.includes(\"study\"))\n    return \"Stability Study\";\n  if (joined.includes(\"certificate of analysis\") || joined.includes(\"coa\"))\n    return \"Certificate of Analysis\";\n  if (\n    joined.includes(\"material safety\") ||\n    joined.includes(\"msds\") ||\n    joined.includes(\"safety data sheet\")\n  )\n    return \"Material Safety Data Sheet\";\n  if (joined.includes(\"specification\") && joined.includes(\"raw material\"))\n    return \"Raw Material Specification\";\n  if (joined.includes(\"specification\")) return \"Product Specification\";\n  if (\n    joined.includes(\"method of analysis\") ||\n    joined.includes(\"analytical method\")\n  )\n    return \"Method of Analysis\";\n  if (joined.includes(\"validation\") && joined.includes(\"protocol\"))\n    return \"Validation Protocol\";\n  if (joined.includes(\"validation\") && joined.includes(\"report\"))\n    return \"Validation Report\";\n  if (joined.includes(\"patient information\") || joined.includes(\"leaflet\"))\n    return \"Patient Information Leaflet\";\n  if (joined.includes(\"packing\") || joined.includes(\"packaging\"))\n    return \"Packing Material Specification\";\n  if (joined.includes(\"literature review\")) return \"Literature Review\";\n  if (joined.includes(\"finish\") && joined.includes(\"product\"))\n    return \"Finished Product Document\";\n  if (joined.includes(\"excipient\")) return \"Excipient Document\";\n  return \"Pharmaceutical Document\";\n}\n\nfor (let idx = 0; idx < items.length; idx++) {\n  try {\n    const item = items[idx];\n    const buf = await this.helpers.getBinaryDataBuffer(idx, \"data\");\n\n    // FIXED: Prioritize binary metadata fileName (set by Download DOCX),\n    // then fall back to webhook body fields\n    const fileName =\n      item.binary?.data?.fileName?.replace(/\\.docx$/i, \"\") ||\n      item.json.file_name ||\n      item.json.body?.file_name ||\n      \"unknown\";\n\n    // ━━━ SKIP NON-DOCX FILES (PDFs, etc.) ━━━\n    const mimeType = item.binary?.data?.mimeType || \"\";\n    const rawFileName = item.binary?.data?.fileName || \"\";\n    if (!mimeType.includes(\"wordprocessingml\") && !rawFileName.toLowerCase().endsWith(\".docx\")) {\n      results.push({\n        json: {\n          file_name: fileName,\n          error: \"Unsupported file type: \" + (mimeType || rawFileName) + \". Only DOCX files are supported.\",\n          is_small: true,\n          paragraph_count: 0,\n          skip: true,\n        },\n      });\n      continue;\n    }\n\n    const base64Docx = buf.toString(\"base64\");\n    const zip = parseZip(buf);\n\n    if (!zip) {\n      results.push({\n        json: {\n          file_name: fileName,\n          error: \"Cannot parse DOCX ZIP\",\n          is_small: true,\n          paragraph_count: 0,\n        },\n      });\n      continue;\n    }\n\n    // Extract paragraphs from document.xml + headers + footers\n    const allParagraphs = [];\n    const xmlFiles = [];\n\n    for (const entry of zip.entries) {\n      if (/^word\\/(document|header\\d*|footer\\d*)\\.xml$/.test(entry.name)) {\n        xmlFiles.push(entry);\n      }\n    }\n\n    // Process document.xml first, then headers/footers\n    xmlFiles.sort((a, b) => {\n      if (a.name === \"word/document.xml\") return -1;\n      if (b.name === \"word/document.xml\") return 1;\n      return a.name.localeCompare(b.name);\n    });\n\n    for (const entry of xmlFiles) {\n      const xml = extractFile(buf, entry).toString(\"utf-8\");\n      const location = entry.name.includes(\"header\")\n        ? \"header\"\n        : entry.name.includes(\"footer\")\n          ? \"footer\"\n          : \"body\";\n\n      const paraRegex = /<w:p[ >][\\s\\S]*?<\\/w:p>/g;\n      let match;\n\n      while ((match = paraRegex.exec(xml)) !== null) {\n        const paraXml = match[0];\n        const tMatches = [...paraXml.matchAll(/<w:t[^>]*>([^<]*)<\\/w:t>/g)];\n        const text = decodeEntities(tMatches.map((m) => m[1]).join(\"\")).trim();\n\n        allParagraphs.push({\n          index: allParagraphs.length,\n          text: text,\n          location: location,\n          xmlFile: entry.name,\n          hasText: text.length > 0,\n        });\n      }\n    }\n\n    // Filter to paragraphs with actual text\n    const textParas = allParagraphs.filter(\n      (p) => p.hasText && p.text.length > 1,\n    );\n    const isSmall = textParas.length <= 200;\n\n    // Build document context (sample for large files, full for small)\n    const docType = detectDocType(textParas.map((p) => p.text));\n    const sampleSize = Math.min(100, textParas.length);\n    const tailSize = Math.min(30, Math.max(0, textParas.length - 100));\n    const contextSample = [\n      ...textParas.slice(0, sampleSize),\n      ...(tailSize > 0 ? textParas.slice(-tailSize) : []),\n    ];\n\n    const contextSummary =\n      `DOCUMENT TYPE: ${docType}\\nFILE: ${fileName}\\nTOTAL PARAGRAPHS: ${textParas.length}\\n\\nSAMPLE CONTENT (first ${sampleSize} + last ${tailSize} paragraphs):\\n` +\n      contextSample.map((p) => `[${p.index}] ${p.text}`).join(\"\\n\");\n\n    // Build full indexed text for translation\n    const indexedText = textParas\n      .map((p) => `[${p.index}] ${p.text}`)\n      .join(\"\\n\");\n\n    results.push({\n      json: {\n        file_name: fileName,\n        is_small: isSmall,\n        paragraph_count: textParas.length,\n        total_paragraphs: allParagraphs.length,\n        doc_type: docType,\n        context_summary: contextSummary,\n        indexed_text: indexedText,\n        text_paragraphs: JSON.stringify(textParas),\n        originalDocx: base64Docx,\n      },\n    });\n  } catch (err) {\n    results.push({\n      json: {\n        file_name: items[idx].json?.file_name || items[idx].binary?.data?.fileName?.replace(/\\.docx$/i, \"\") || \"unknown\",\n        error: String(err.message || err),\n        stack: String(err.stack || \"\").slice(0, 500),\n        is_small: true,\n        paragraph_count: 0,\n      },\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2208,
+        560
+      ],
+      "id": "0aa8d99b-f9ff-4e79-8e38-4113ac9a1e4b",
+      "name": "Extract & Route"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "aec9065b-7985-4edf-b753-dcc53bac8e36",
+              "leftValue": "={{ $json.is_small }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1760,
+        560
+      ],
+      "id": "2e863bf4-1bd2-4080-9405-ec22eecaf6bf",
+      "name": "If Size"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=━━━ MANDATORY GLOSSARY (English → Spanish | context) ━━━\n{{ $(\"Get Glossary\").all().map(item => item.json.english + \" → \" + item.json.spanish + (item.json.description ? \" | \" + item.json.description : \"\")).join(\"\\\\n\") }}\n\n{{ $json.context_summary }}\n\n━━━ TRANSLATE ALL LINES BELOW ━━━\n\n{{ $json.indexed_text }}",
+        "options": {
+          "systemMessage": "You are a pharmaceutical document translator (English → Spanish). Translate indexed lines. Return: [INDEX] Spanish text.\n\n━━━ REINFORCED THINKING PROTOCOL (execute silently) ━━━\nBefore translating, perform these steps internally — do NOT output them:\n1. GLOSSARY LOCK: Scan the Glossary Table provided. For every English term in the source that matches a glossary entry, lock that exact Spanish translation. Never deviate.\n2. STRUCTURE COUNT: Count input lines. Note first and last [INDEX]. Your output MUST have exactly the same count and range.\n3. SECTION AWARENESS: Identify sections (title, body, table headers, conclusions, signatures). Conclusions MUST be translated fully — never truncate or skip.\n4. TRANSLATE: Process each [INDEX] line applying locked glossary terms.\n5. SELF-VERIFY: (a) Count output lines = input lines (b) All glossary terms applied (c) No numbers/units changed (d) Conclusions fully translated.\n\n⚠ CRITICAL RULES — VIOLATION = REGULATORY ERROR\n• NEVER add/remove/merge/split/reorder lines. Every [INDEX] in = same [INDEX] out.\n• NEVER change numbers: \"120.56 mg\" stays \"120.56 mg\", \"0.3%\" stays \"0.3%\".\n• NEVER change units: \"gm\" stays \"gm\", \"mg\"/\"mL\"/\"mcg\" unchanged.\n• NEVER drop lines — even \"Sterile\", \"From\", single values. If untranslatable, return unchanged.\n• CONCLUSION paragraphs (after tables/results) MUST be translated completely. Never skip.\n• SELF-CHECK: COUNT output lines before submitting. If less than input, find missing [INDEX] and add them.\n\n⚠ GLOSSARY IS MANDATORY\nThe Glossary Table entries in the user message are BINDING. Use them exactly as provided. The description field contains context and forbidden alternatives (marked with ✗). Never use a ✗ term.\n\n⚠ COPY EXACT — NEVER TRANSLATE\nChemical formulas, IUPAC names, CAS numbers, batch/lot numbers, dates, document codes, company/person names, pharmacopoeia codes (USP/BP/EP/IP), Latin/bacterial names, NLT/NMT, DOIs/URLs, enzyme names (CYP3A4), transport regs, SOP, MedDRA/EUCAST acronyms. Statistical: SD, RSD, LOD, LOQ (never DE/DER). Drug NAMES (INN) ARE translated; only FORMULAS stay English.\n\n━━━ PRODUCT TITLE FORMAT (MANDATORY — ExamplePharma standard) ━━━\nProduct titles MUST follow this order: [Active Substance] [USP/BP] [Strength] [Dosage Form]\n✓ \"Tobramicina USP 0.3% p/v Solución Oftálmica\"\n✗ \"Solución oftálmica de Tobramicina USP 0.3% p/v\" (WRONG — dosage form must NOT come first)\nActive substance ALWAYS comes first. Dosage form ALWAYS comes last.\n\n━━━ STYLE ━━━\nFormal Spanish (usted/se). Gender agreement. Gerunds→infinitives in titles. Greek: querato- not kerato-. No hyphens in Spanish prefixes. Clinical adjectives: oculares/cutáneas/óseas (not ojo/piel/hueso). Microbiology: grampositivos/gramnegativos. Preserve source capitalization, drug salt order, table symbols (@,*,**). Parenthetical acronyms: NEVER omit. Adverse reaction lists: count symptoms before/after — must match. Long paragraphs (50+ words): translate clause-by-clause.\n\n⚠ FINAL CHECK: Output line count MUST equal input. Numbers identical. Drug names translated. No lines dropped. Conclusions fully translated.\n\nOutput: [INDEX] Translation — NO explanations, NO commentary.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1312,
+        272
+      ],
+      "id": "b0e25a75-c159-4bec-9019-775798a3d380",
+      "name": "Small Translate",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// SPLIT CHUNKS — breaks large file into ~80 paragraph chunks for translation loop\n\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const textParas = JSON.parse(item.json.text_paragraphs);\n  const CHUNK_SIZE = 120;\n\n  for (let i = 0; i < textParas.length; i += CHUNK_SIZE) {\n    const chunk = textParas.slice(i, i + CHUNK_SIZE);\n    const chunkIndex = Math.floor(i / CHUNK_SIZE);\n    const totalChunks = Math.ceil(textParas.length / CHUNK_SIZE);\n\n    // Context: 5 paragraphs before this chunk for continuity\n    const contextBefore =\n      i > 0\n        ? textParas\n            .slice(Math.max(0, i - 10), i)\n            .map((p) => `[${p.index}] ${p.text}`)\n            .join(\"\\n\")\n        : \"(This is the beginning of the document)\";\n\n    const chunkText = chunk.map((p) => `[${p.index}] ${p.text}`).join(\"\\n\");\n\n    results.push({\n      json: {\n        file_name: item.json.file_name,\n        chunk_index: chunkIndex,\n        total_chunks: totalChunks,\n        chunk_text: chunkText,\n        chunk_size: chunk.length,\n        context_before: contextBefore,\n        context_summary: item.json.context_summary,\n        doc_type: item.json.doc_type,\n        // Pass these through for Merge + Prepare File later\n        originalDocx: item.json.originalDocx,\n        indexed_text: item.json.indexed_text,\n        text_paragraphs: item.json.text_paragraphs,\n        paragraph_count: item.json.paragraph_count,\n        total_paragraphs: item.json.total_paragraphs,\n      },\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1536,
+        800
+      ],
+      "id": "16851f4b-5161-4dcd-bd6f-df81eff2130b",
+      "name": "Split Chunks"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=CHUNK {{ $json.chunk_index + 1 }} of {{ $json.total_chunks }} | Expected output: EXACTLY {{ $json.chunk_size }} lines\n\n━━━ MANDATORY GLOSSARY (English → Spanish | context) ━━━\n{{ $(\"Get Glossary\").all().map(item => item.json.english + \" → \" + item.json.spanish + (item.json.description ? \" | \" + item.json.description : \"\")).join(\"\\\\n\") }}\n\n{{ $json.context_summary }}\n\n━━━ CONTEXT (do NOT re-translate) ━━━\n{{ $json.context_before }}\n\n━━━ TRANSLATE THIS CHUNK ━━━\n{{ $json.chunk_text }}\n",
+        "options": {
+          "systemMessage": "You are a pharmaceutical document translator (English → Spanish). Translate indexed lines. Return: [INDEX] Spanish text.\n\n━━━ REINFORCED THINKING PROTOCOL (execute silently) ━━━\nBefore translating, perform these steps internally — do NOT output them:\n1. GLOSSARY LOCK: Scan the Glossary Table provided. For every English term in the source that matches a glossary entry, lock that exact Spanish translation. Never deviate.\n2. STRUCTURE COUNT: Count input lines. Note first and last [INDEX]. Your output MUST have exactly the same count and range.\n3. SECTION AWARENESS: Identify sections (title, body, table headers, conclusions, signatures). Conclusions MUST be translated fully — never truncate or skip.\n4. TRANSLATE: Process each [INDEX] line applying locked glossary terms.\n5. SELF-VERIFY: (a) Count output lines = input lines (b) All glossary terms applied (c) No numbers/units changed (d) Conclusions fully translated.\n\n⚠ CRITICAL RULES — VIOLATION = REGULATORY ERROR\n• NEVER add/remove/merge/split/reorder lines. Every [INDEX] in = same [INDEX] out.\n• NEVER change numbers: \"120.56 mg\" stays \"120.56 mg\", \"0.3%\" stays \"0.3%\".\n• NEVER change units: \"gm\" stays \"gm\", \"mg\"/\"mL\"/\"mcg\" unchanged.\n• NEVER drop lines — even \"Sterile\", \"From\", single values. If untranslatable, return unchanged.\n• CONCLUSION paragraphs (after tables/results) MUST be translated completely. Never skip.\n• SELF-CHECK: COUNT output lines before submitting. If less than input, find missing [INDEX] and add them.\n\n⚠ GLOSSARY IS MANDATORY\nThe Glossary Table entries in the user message are BINDING. Use them exactly as provided. The description field contains context and forbidden alternatives (marked with ✗). Never use a ✗ term.\n\n⚠ COPY EXACT — NEVER TRANSLATE\nChemical formulas, IUPAC names, CAS numbers, batch/lot numbers, dates, document codes, company/person names, pharmacopoeia codes (USP/BP/EP/IP), Latin/bacterial names, NLT/NMT, DOIs/URLs, enzyme names (CYP3A4), transport regs, SOP, MedDRA/EUCAST acronyms. Statistical: SD, RSD, LOD, LOQ (never DE/DER). Drug NAMES (INN) ARE translated; only FORMULAS stay English.\n\n━━━ PRODUCT TITLE FORMAT (MANDATORY — ExamplePharma standard) ━━━\nProduct titles MUST follow this order: [Active Substance] [USP/BP] [Strength] [Dosage Form]\n✓ \"Tobramicina USP 0.3% p/v Solución Oftálmica\"\n✗ \"Solución oftálmica de Tobramicina USP 0.3% p/v\" (WRONG — dosage form must NOT come first)\nActive substance ALWAYS comes first. Dosage form ALWAYS comes last.\n\n━━━ STYLE ━━━\nFormal Spanish (usted/se). Gender agreement. Gerunds→infinitives in titles. Greek: querato- not kerato-. No hyphens in Spanish prefixes. Clinical adjectives: oculares/cutáneas/óseas (not ojo/piel/hueso). Microbiology: grampositivos/gramnegativos. Preserve source capitalization, drug salt order, table symbols (@,*,**). Parenthetical acronyms: NEVER omit. Adverse reaction lists: count symptoms before/after — must match. Long paragraphs (50+ words): translate clause-by-clause.\n\n⚠ FINAL CHECK: Output line count MUST equal input. Numbers identical. Drug names translated. No lines dropped. Conclusions fully translated.\n\nOutput: [INDEX] Translation — NO explanations, NO commentary.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -960,
+        800
+      ],
+      "id": "09009041-b633-4ea0-be98-5a40b5fec509",
+      "name": "Large Translate"
+    },
+    {
+      "parameters": {
+        "jsCode": "// MERGE TRANSLATIONS — combines all chunk translations into one map\n// + POST-PROCESSING: fixes known stubborn AI translation patterns\n// + LINE COUNT VALIDATION: detects and fills missing lines\n\nconst items = $input.all();\n\n// All items share the same file metadata — take from first\nconst first = items[0].json;\n\n// Get the English source for cross-referencing\nlet indexedText = \"\";\ntry {\n  indexedText = first.indexed_text || $(\"Extract & Route\").first().json.indexed_text || \"\";\n} catch(e) {}\n\n// Build English source lookup: { index: \"english text\" }\nconst englishMap = {};\nfor (const line of indexedText.split(\"\\n\")) {\n  const m = line.match(/^\\[(\\d+)\\]\\s(.*)$/);\n  if (m) englishMap[m[1]] = m[2];\n}\n\n// Combine all AI outputs into one translation text\nlet allTranslations = items\n  .sort((a, b) => (a.json.chunk_index || 0) - (b.json.chunk_index || 0))\n  .map((item) => item.json.output || item.json.response || \"\")\n  .join(\"\\n\");\n\n// ━━━ POST-PROCESSING: Fix human-reviewer-approved term corrections ━━━\n// Each fix checks the English source before replacing (safe, no false positives)\n\nallTranslations = allTranslations.split(\"\\n\").map(line => {\n  const m = line.match(/^\\[(\\d+)\\]\\s(.*)$/);\n  if (!m) return line;\n\n  const idx = m[1];\n  let spanishText = m[2];\n  const englishText = englishMap[idx] || \"\";\n\n  // Fix 1: \"Frequently Asked Questions\" → \"Preguntas frecuentes\" (NOT \"Muy frecuentes\")\n  if (/Frequently Asked Questions/i.test(englishText) && /Muy frecuentes/i.test(spanishText)) {\n    return `[${idx}] Preguntas frecuentes`;\n  }\n\n  // Fix 2: QS/Q.S./q.s. → c.s.p.\n  if (/\\bq\\.?s\\.?\\b/i.test(englishText)) {\n    spanishText = spanishText.replace(/\\bc\\.s\\.(?!p\\.)/g, \"c.s.p.\");\n    spanishText = spanishText.replace(/\\bq\\.s\\.\\b/gi, \"c.s.p.\");\n    spanishText = spanishText.replace(/\\bQS\\b/g, \"c.s.p.\");\n  }\n\n  // Fix 3: Albendazole gender — \"La albenzola\" → \"El albendazol\"\n  if (/albendazol/i.test(englishText)) {\n    spanishText = spanishText.replace(/\\bLa albenzola\\b/gi, \"El albendazol\");\n    spanishText = spanishText.replace(/\\bla albenzola\\b/gi, \"el albendazol\");\n    spanishText = spanishText.replace(/\\bLa albendazol\\b/gi, \"El albendazol\");\n    spanishText = spanishText.replace(/\\bla albendazol\\b/gi, \"el albendazol\");\n    spanishText = spanishText.replace(/\\balbenzola\\b/gi, \"albendazol\");\n  }\n\n  // Fix 4: Dry orange flavor → Aroma de naranja en polvo\n  if (/dry orange flavor/i.test(englishText)) {\n    spanishText = spanishText.replace(/sabor de naranja seco/gi, \"Aroma de naranja en polvo\");\n  }\n\n  // Fix 5: Pellets → Pellets o microgránulos\n  if (/\\bpellets\\b/i.test(englishText) && /\\bpellets\\b/i.test(spanishText) && !/microgránulos/i.test(spanishText)) {\n    spanishText = spanishText.replace(/\\bpellets\\b/gi, \"Pellets o microgránulos\");\n  }\n\n  // Fix 6: Tablets → Comprimidos (never \"tabletas\")\n  if (/\\btablets?\\b/i.test(englishText)) {\n    spanishText = spanishText.replace(/\\btabletas\\b/gi, \"comprimidos\");\n    spanishText = spanishText.replace(/\\btableta\\b/gi, \"comprimido\");\n  }\n\n  if (spanishText !== m[2]) return `[${idx}] ${spanishText}`;\n  return line;\n}).join(\"\\n\");\n\n// ━━━ LINE COUNT VALIDATION ━━━\n// Detect which [INDEX] lines from English are missing in Spanish\nconst expectedIndices = Object.keys(englishMap).map(Number).sort((a, b) => a - b);\nconst translatedIndices = new Set();\nfor (const line of allTranslations.split(\"\\n\")) {\n  const m = line.match(/^\\[(\\d+)\\]/);\n  if (m) translatedIndices.add(Number(m[1]));\n}\n\nconst missingIndices = expectedIndices.filter(i => !translatedIndices.has(i));\nconst missingCount = missingIndices.length;\nconst totalExpected = expectedIndices.length;\nconst coveragePercent = totalExpected > 0\n  ? Math.round(((totalExpected - missingCount) / totalExpected) * 100)\n  : 100;\n\n// If lines are missing, append original English as fallback (better than blank)\nif (missingCount > 0 && missingCount <= 50) {\n  const fallbackLines = missingIndices.map(i => `[${i}] ${englishMap[i]}`);\n  allTranslations = allTranslations + \"\\n\" + fallbackLines.join(\"\\n\");\n}\n\nreturn [\n  {\n    json: {\n      file_name: first.file_name,\n      translated_text: allTranslations,\n      indexed_text: indexedText,\n      originalDocx: first.originalDocx,\n      text_paragraphs: first.text_paragraphs,\n      paragraph_count: first.paragraph_count,\n      total_paragraphs: first.total_paragraphs,\n      doc_type: first.doc_type,\n      translation_coverage: coveragePercent + \"%\",\n      missing_line_count: missingCount,\n      missing_lines: missingIndices.slice(0, 20).join(\", \"),\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        512
+      ],
+      "id": "209e7a84-15bc-40a1-948f-ef5becec94bc",
+      "name": "Merge Translations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// PREPARE FILE V2 — INDEX-BASED replacement (deterministic)\n// Preserves superscript/subscript with run-aware replacement\n// Preserves bold label:value pattern with colon-split replacement\n\nlet zlib;\ntry {\n  zlib = require(\"zlib\");\n} catch (e) {\n  zlib = null;\n}\nconst items = $input.all();\nconst results = [];\n\nfunction findEOCD(buf) {\n  for (let i = buf.length - 22; i >= 0; i--) {\n    if (buf.readUInt32LE(i) === 0x06054b50) return i;\n  }\n  return -1;\n}\nfunction crc32Calc(buf) {\n  const table = [];\n  for (let j = 0; j < 256; j++) {\n    let c = j;\n    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;\n    table[j] = c;\n  }\n  let crc = 0xffffffff;\n  for (let j = 0; j < buf.length; j++)\n    crc = table[(crc ^ buf[j]) & 0xff] ^ (crc >>> 8);\n  return (crc ^ 0xffffffff) >>> 0;\n}\nfunction parseZip(buf) {\n  const eocd = findEOCD(buf);\n  if (eocd === -1) return null;\n  const cdOff = buf.readUInt32LE(eocd + 16);\n  const cnt = buf.readUInt16LE(eocd + 10);\n  const entries = [];\n  let p = cdOff;\n  for (let i = 0; i < cnt; i++) {\n    const cm = buf.readUInt16LE(p + 10);\n    const cs = buf.readUInt32LE(p + 20);\n    const us = buf.readUInt32LE(p + 24);\n    const nl = buf.readUInt16LE(p + 28);\n    const el = buf.readUInt16LE(p + 30);\n    const cl = buf.readUInt16LE(p + 32);\n    const lo = buf.readUInt32LE(p + 42);\n    const nm = buf.slice(p + 46, p + 46 + nl).toString(\"utf-8\");\n    entries.push({\n      name: nm,\n      compMethod: cm,\n      compSize: cs,\n      uncompSize: us,\n      localOffset: lo,\n      cdOffset: p,\n      cdSize: 46 + nl + el + cl,\n    });\n    p += 46 + nl + el + cl;\n  }\n  return { entries, eocd, cdOffset: cdOff };\n}\nfunction extractFile(buf, e) {\n  const p = e.localOffset;\n  const nl = buf.readUInt16LE(p + 26);\n  const el = buf.readUInt16LE(p + 28);\n  const d = buf.slice(p + 30 + nl + el, p + 30 + nl + el + e.compSize);\n  if (e.compMethod === 8 && zlib) return zlib.inflateRawSync(d);\n  return d;\n}\nfunction xmlEscape(s) {\n  return s\n    .replace(/&/g, \"&amp;\")\n    .replace(/</g, \"&lt;\")\n    .replace(/>/g, \"&gt;\")\n    .replace(/\"/g, \"&quot;\");\n}\nfunction decodeEntities(s) {\n  return s\n    .replace(/&amp;/g, \"&\")\n    .replace(/&lt;/g, \"<\")\n    .replace(/&gt;/g, \">\")\n    .replace(/&quot;/g, '\"')\n    .replace(/&apos;/g, \"'\");\n}\nfunction escapeRegex(s) {\n  return s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n}\n\n// ━━━ Check if a run is ACTUALLY bold (not val=\"0\" or val=\"false\") ━━━\nfunction isRunBold(runXml) {\n  // Explicit bold OFF? → not bold\n  if (/<w:b\\s+w:val=\"(0|false)\"/.test(runXml)) return false;\n  // Has any <w:b.../> or <w:b> tag (but not <w:bCs>, <w:bdr>, etc.)\n  if (/<w:b[\\s\\/>]/.test(runXml) || /<w:b>/.test(runXml)) return true;\n  return false;\n}\n\n\n\n// ━━━ Detect mixed bold in a paragraph ━━━\nfunction hasMixedBold(paraXml) {\n  const runMatches = [...paraXml.matchAll(/<w:r\\b[^>]*>[\\s\\S]*?<\\/w:r>/g)];\n  let boldCount = 0, nonBoldCount = 0;\n  for (const rm of runMatches) {\n    const runXml = rm[0];\n    if (/<w:t[^>]*>[^<]+<\\/w:t>/.test(runXml)) {\n      if (isRunBold(runXml)) {\n        boldCount++;\n      } else {\n        nonBoldCount++;\n      }\n    }\n  }\n  return boldCount > 0 && nonBoldCount > 0;\n}\n\n// ━━━ Standard replacement: put all text in the first non-empty <w:t>, empty rest ━━━\nfunction collapseToFirstRun(paraXml, translation) {\n  const escapedTranslation = xmlEscape(translation);\n  const tMatches = [...paraXml.matchAll(/(<w:t[^>]*>)([^<]*)(<\\/w:t>)/g)];\n\n  let targetIdx = -1;\n  for (let i = 0; i < tMatches.length; i++) {\n    if (tMatches[i][2].trim() !== \"\") { targetIdx = i; break; }\n  }\n  if (targetIdx === -1) targetIdx = 0;\n\n  let idx = 0;\n  return paraXml.replace(\n    /(<w:t[^>]*>)([^<]*)(<\\/w:t>)/g,\n    (match, openTag, content, closeTag) => {\n      const curIdx = idx++;\n      if (curIdx === targetIdx) {\n        let tag = openTag;\n        if (translation.includes(\" \") && !tag.includes(\"preserve\")) {\n          tag = tag.replace(\"<w:t\", '<w:t xml:space=\"preserve\"');\n        }\n        return tag + escapedTranslation + closeTag;\n      }\n      if (content.trim() !== \"\") return openTag + closeTag;\n      return match;\n    },\n  );\n}\n\n// ━━━ Mixed-bold replacement: split translation at colon for label:value pattern ━━━\n// Keeps bold on the label (e.g. \"Título:\") and non-bold on the value\nfunction replaceMixedBoldParagraph(paraXml, translation) {\n  // Analyze runs\n  const runRegex = /<w:r\\b[^>]*>[\\s\\S]*?<\\/w:r>/g;\n  const runInfos = [];\n  let rm;\n  while ((rm = runRegex.exec(paraXml)) !== null) {\n    const runXml = rm[0];\n    const tMatches = [...runXml.matchAll(/<w:t[^>]*>([^<]*)<\\/w:t>/g)];\n    const rawText = tMatches.map(m => m[1]).join(\"\");\n    const text = decodeEntities(rawText);\n    runInfos.push({ text, hasText: text.length > 0, isBold: isRunBold(runXml) });\n  }\n\n  // Verify it's a label:value pattern (bold first, then non-bold)\n  const textRuns = runInfos.filter(r => r.hasText);\n  if (textRuns.length < 2) return null;\n\n  // Find where bold ends and non-bold begins\n  let boldEndIdx = -1;\n  for (let i = 0; i < textRuns.length; i++) {\n    if (textRuns[i].isBold) boldEndIdx = i;\n    else break; // first non-bold after bold\n  }\n  if (boldEndIdx === -1) return null; // no leading bold\n  if (boldEndIdx >= textRuns.length - 1) return null; // no non-bold after bold\n\n  // Original bold text must end with colon\n  const origBoldText = textRuns.slice(0, boldEndIdx + 1).map(r => r.text).join(\"\");\n  if (!/:/.test(origBoldText)) return null; // no colon in bold portion\n\n  // Find colon split in translation\n  const colonIdx = translation.indexOf(\":\");\n  if (colonIdx === -1) return null;\n\n  // Split: everything up to and including \":\" + trailing space → bold run\n  let splitPos = colonIdx + 1;\n  if (translation[splitPos] === \" \") splitPos++; // include space after colon\n  const boldPart = translation.substring(0, splitPos);\n  const nonBoldPart = translation.substring(splitPos);\n\n  // Replace run texts\n  let boldDone = false, nonBoldDone = false;\n  let allIdx = 0;\n  return paraXml.replace(/<w:r\\b[^>]*>[\\s\\S]*?<\\/w:r>/g, (runXml) => {\n    const ri = runInfos[allIdx++];\n    if (!ri || !ri.hasText) return runXml;\n\n    const newText = ri.isBold\n      ? (!boldDone ? (boldDone = true, boldPart) : \"\")\n      : (!nonBoldDone ? (nonBoldDone = true, nonBoldPart) : \"\");\n\n    // Replace all <w:t> in this run\n    let tCount = 0;\n    return runXml.replace(/(<w:t[^>]*>)[^<]*(<\\/w:t>)/g, (_, open, close) => {\n      tCount++;\n      if (tCount === 1) {\n        let tag = open;\n        if (newText.includes(\" \") && !tag.includes(\"preserve\")) {\n          tag = tag.replace(\"<w:t\", '<w:t xml:space=\"preserve\"');\n        }\n        return tag + xmlEscape(newText) + close;\n      }\n      return open + close;\n    });\n  });\n}\n\n// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n// RUN-AWARE REPLACEMENT for paragraphs with superscript/subscript\n// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nfunction replaceVertAlignParagraph(paraXml, translation) {\n  const runRegex = /<w:r\\b[^>]*>[\\s\\S]*?<\\/w:r>/g;\n  const runInfos = [];\n  let rm;\n  while ((rm = runRegex.exec(paraXml)) !== null) {\n    const runXml = rm[0];\n    const tMatches = [...runXml.matchAll(/<w:t[^>]*>([^<]*)<\\/w:t>/g)];\n    const rawText = tMatches.map(m => m[1]).join(\"\");\n    const text = decodeEntities(rawText);\n    const isProtected = /<w:vertAlign\\s+w:val=\"(superscript|subscript)\"/.test(runXml) && text.length > 0;\n    runInfos.push({ text, hasText: text.length > 0, isProtected });\n  }\n\n  if (!runInfos.some(r => r.isProtected) ||\n      !runInfos.some(r => r.hasText && !r.isProtected)) {\n    return null;\n  }\n\n  const segments = [];\n  for (const ri of runInfos) {\n    if (!ri.hasText) continue;\n    const type = ri.isProtected ? 'P' : 'N';\n    const last = segments[segments.length - 1];\n    if (last && last.type === type) {\n      last.text += ri.text;\n      last.runCount++;\n    } else {\n      segments.push({ type, text: ri.text, runCount: 1 });\n    }\n  }\n\n  let pat = \"^\";\n  for (let i = 0; i < segments.length; i++) {\n    if (segments[i].type === 'P') {\n      pat += escapeRegex(segments[i].text);\n    } else {\n      const isLastNormal = !segments.slice(i + 1).some(s => s.type === 'N');\n      pat += isLastNormal ? \"([\\\\s\\\\S]*)\" : \"([\\\\s\\\\S]*?)\";\n    }\n  }\n  pat += \"$\";\n\n  let normalTexts = null;\n  try {\n    const m = translation.match(new RegExp(pat));\n    if (m) {\n      normalTexts = [];\n      for (let i = 1; i < m.length; i++) normalTexts.push(m[i]);\n    }\n  } catch (e) { /* regex error */ }\n\n  if (!normalTexts) return null;\n\n  const assignments = [];\n  let ngi = 0;\n  for (const seg of segments) {\n    if (seg.type === 'P') {\n      for (let r = 0; r < seg.runCount; r++) assignments.push({ keep: true });\n    } else {\n      for (let r = 0; r < seg.runCount; r++) {\n        assignments.push({\n          keep: false,\n          text: r === 0 ? (normalTexts[ngi] || \"\") : \"\"\n        });\n      }\n      ngi++;\n    }\n  }\n\n  let allIdx = 0;\n  let textIdx = 0;\n  return paraXml.replace(/<w:r\\b[^>]*>[\\s\\S]*?<\\/w:r>/g, (runXml) => {\n    const ri = runInfos[allIdx++];\n    if (!ri || !ri.hasText) return runXml;\n\n    const a = assignments[textIdx++];\n    if (!a || a.keep) return runXml;\n\n    const newText = a.text;\n    let tCount = 0;\n    return runXml.replace(/(<w:t[^>]*>)[^<]*(<\\/w:t>)/g, (_, open, close) => {\n      tCount++;\n      if (tCount === 1) {\n        let tag = open;\n        if (newText.includes(\" \") && !tag.includes(\"preserve\")) {\n          tag = tag.replace(\"<w:t\", '<w:t xml:space=\"preserve\"');\n        }\n        return tag + xmlEscape(newText) + close;\n      }\n      return open + close;\n    });\n  });\n}\n\n// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n// MAIN PROCESSING\n// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nconst extractItems = $(\"Extract & Route\").all();\nconst extractByName = {};\nfor (const e of extractItems) {\n  if (e.json.file_name) extractByName[e.json.file_name] = e.json;\n}\n\nfor (let idx = 0; idx < items.length; idx++) {\n  const item = items[idx];\n\n  const itemFileName = item.json.file_name;\n  const extractData =\n    (itemFileName && extractByName[itemFileName]) ||\n    extractItems[idx]?.json ||\n    extractItems[0].json;\n\n  const fileName =\n    \"MT - Spanish \" + (itemFileName || extractData.file_name || \"unknown\");\n  const originalDocx = item.json.originalDocx || extractData.originalDocx;\n\n  if (!originalDocx) {\n    results.push({\n      json: {\n        file_name: fileName,\n        fix_status: \"NO_DOCX_DATA\",\n        error: \"originalDocx not found on input or Extract & Route\",\n      },\n    });\n    continue;\n  }\n\n  const buffer = Buffer.from(originalDocx, \"base64\");\n\n  // Parse translations from AI output: \"[INDEX] translation text\"\n  const translationsByIndex = {};\n  const aiOutput =\n    item.json.translated_text || item.json.output || item.json.text || \"\";\n  const lines = aiOutput.split(\"\\n\");\n\n  for (const line of lines) {\n    const m = line.match(/^\\[(\\d+)\\]\\s*(.+)$/);\n    if (m) {\n      translationsByIndex[parseInt(m[1])] = m[2].trim();\n    }\n  }\n\n  const translationCount = Object.keys(translationsByIndex).length;\n  if (translationCount === 0) {\n    results.push({\n      json: {\n        file_name: fileName,\n        fix_status: \"NO_TRANSLATIONS_PARSED\",\n        error: \"AI output had no [INDEX] formatted lines\",\n      },\n      binary: {\n        data: {\n          data: buffer.toString(\"base64\"),\n          fileName: fileName + \".docx\",\n          mimeType:\n            \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\n        },\n      },\n    });\n    continue;\n  }\n\n  const zip = parseZip(buffer);\n  if (!zip) {\n    results.push({\n      json: { file_name: fileName, fix_status: \"ZIP_PARSE_ERROR\" },\n      binary: {\n        data: {\n          data: buffer.toString(\"base64\"),\n          fileName: fileName + \".docx\",\n          mimeType:\n            \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\n        },\n      },\n    });\n    continue;\n  }\n\n  try {\n    const modifiedData = new Map();\n    const xmlPattern = /^word\\/(document|header\\d*|footer\\d*)\\.xml$/;\n    let globalParaIndex = 0;\n\n    const xmlEntries = zip.entries\n      .filter((e) => xmlPattern.test(e.name))\n      .sort((a, b) => {\n        if (a.name === \"word/document.xml\") return -1;\n        if (b.name === \"word/document.xml\") return 1;\n        return a.name.localeCompare(b.name);\n      });\n\n    for (const entry of xmlEntries) {\n      const origXml = extractFile(buffer, entry).toString(\"utf-8\");\n      let xml = origXml;\n      let changed = false;\n\n      // Replace paragraphs BY INDEX\n      xml = xml.replace(/<w:p[ >][\\s\\S]*?<\\/w:p>/g, (paraXml) => {\n        const currentIndex = globalParaIndex++;\n        const translation = translationsByIndex[currentIndex];\n\n        if (!translation) return paraXml;\n\n        // Extract current text to verify it has content\n        const tMatches = [...paraXml.matchAll(/<w:t[^>]*>([^<]*)<\\/w:t>/g)];\n        const currentText = tMatches\n          .map((m) => m[1])\n          .join(\"\")\n          .trim();\n        if (!currentText || currentText.length < 2) return paraXml;\n\n        // ━━━ SKIP structural elements that can't be rebuilt ━━━\n        if (/<m:oMath/.test(paraXml) ||\n            /<w:drawing/.test(paraXml) ||\n            /<mc:AlternateContent/.test(paraXml) ||\n            /<w:object/.test(paraXml)) {\n          return paraXml;\n        }\n\n        // ━━━ STEP 1: Detect mixed bold ━━━\n        let workingPara = paraXml;\n        const mixedBold = hasMixedBold(paraXml);\n\n        // ━━━ STEP 2: Try vertAlign-aware replacement ━━━\n        if (/<w:vertAlign\\s+w:val=\"(superscript|subscript)\"/.test(workingPara)) {\n          const result = replaceVertAlignParagraph(workingPara, translation);\n          if (result) {\n            if (result !== paraXml) changed = true;\n            return result;\n          }\n        }\n\n        // ━━━ STEP 2.5: Try mixed-bold label:value replacement ━━━\n        if (mixedBold) {\n          const boldResult = replaceMixedBoldParagraph(workingPara, translation);\n          if (boldResult) {\n            if (boldResult !== paraXml) changed = true;\n            return boldResult;\n          }\n        }\n\n        // ━━━ STEP 3: Standard fallback (collapse to first run) ━━━\n        const newPara = collapseToFirstRun(workingPara, translation);\n\n        if (newPara !== paraXml) changed = true;\n        return newPara;\n      });\n\n      // Apply w/w → p/p etc.\n      for (const [from, to] of [\n        [\"w/w\", \"p/p\"],\n        [\"W/W\", \"P/P\"],\n        [\"w/v\", \"p/v\"],\n        [\"W/V\", \"P/V\"],\n      ]) {\n        if (xml.includes(from)) {\n          xml = xml.split(from).join(to);\n          changed = true;\n        }\n      }\n\n      // Restore table widths from original\n      if (changed) {\n        const origWidths = [];\n        let tcwM;\n        const tcwRe = /<w:tcW\\s[^>]*\\/>/g;\n        while ((tcwM = tcwRe.exec(origXml)) !== null) origWidths.push(tcwM[0]);\n        if (origWidths.length > 0) {\n          let wIdx = 0;\n          xml = xml.replace(/<w:tcW\\s[^>]*\\/>/g, () =>\n            wIdx < origWidths.length ? origWidths[wIdx++] : \"\",\n          );\n        }\n      }\n\n      // SIZE SAFETY VALVE\n      if (changed && xml.length > origXml.length * 2) {\n        xml = origXml;\n        changed = false;\n      }\n\n      if (changed) modifiedData.set(entry.name, Buffer.from(xml, \"utf-8\"));\n    }\n\n    if (modifiedData.size === 0) {\n      results.push({\n        json: {\n          file_name: fileName,\n          fix_status: \"PASSTHROUGH_NO_CHANGE\",\n          translations_parsed: translationCount,\n        },\n        binary: {\n          data: {\n            data: buffer.toString(\"base64\"),\n            fileName: fileName + \".docx\",\n            mimeType:\n              \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\n          },\n        },\n      });\n      continue;\n    }\n\n    // === REBUILD ZIP ===\n    const sortedEntries = [...zip.entries].sort(\n      (a, b) => a.localOffset - b.localOffset,\n    );\n    const parts = [];\n    let offset = 0;\n    const newOffsets = {};\n\n    for (let j = 0; j < sortedEntries.length; j++) {\n      const entry = sortedEntries[j];\n      const start = entry.localOffset;\n      const end =\n        j + 1 < sortedEntries.length\n          ? sortedEntries[j + 1].localOffset\n          : zip.cdOffset;\n      newOffsets[entry.name] = offset;\n\n      if (modifiedData.has(entry.name)) {\n        const newXml = modifiedData.get(entry.name);\n        const newCrc = crc32Calc(newXml);\n        const lNameLen = buffer.readUInt16LE(start + 26);\n        const lExtraLen = buffer.readUInt16LE(start + 28);\n        const headerSize = 30 + lNameLen + lExtraLen;\n        const newHeader = Buffer.from(buffer.slice(start, start + headerSize));\n        const compMethod = buffer.readUInt16LE(start + 8);\n        const newComp =\n          compMethod === 0\n            ? newXml\n            : zlib\n              ? zlib.deflateRawSync(newXml)\n              : newXml;\n        newHeader.writeUInt32LE(newCrc, 14);\n        newHeader.writeUInt32LE(newComp.length, 18);\n        newHeader.writeUInt32LE(newXml.length, 22);\n        parts.push(newHeader, newComp);\n        offset += newHeader.length + newComp.length;\n      } else {\n        const chunk = buffer.slice(start, end);\n        parts.push(chunk);\n        offset += chunk.length;\n      }\n    }\n\n    const cdStart = offset;\n    const cdParts = [];\n    for (const entry of zip.entries) {\n      const cd = Buffer.from(\n        buffer.slice(entry.cdOffset, entry.cdOffset + entry.cdSize),\n      );\n      cd.writeUInt32LE(newOffsets[entry.name], 42);\n      if (modifiedData.has(entry.name)) {\n        const newXml = modifiedData.get(entry.name);\n        const newCrc = crc32Calc(newXml);\n        const compMethod = buffer.readUInt16LE(entry.localOffset + 8);\n        const newComp =\n          compMethod === 0\n            ? newXml\n            : zlib\n              ? zlib.deflateRawSync(newXml)\n              : newXml;\n        cd.writeUInt32LE(newCrc, 16);\n        cd.writeUInt32LE(newComp.length, 20);\n        cd.writeUInt32LE(newXml.length, 24);\n      }\n      cdParts.push(cd);\n    }\n    const cdBuf = Buffer.concat(cdParts);\n    offset += cdBuf.length;\n    const eocdBuf = Buffer.from(buffer.slice(zip.eocd));\n    eocdBuf.writeUInt32LE(cdBuf.length, 12);\n    eocdBuf.writeUInt32LE(cdStart, 16);\n    const result = Buffer.concat([...parts, cdBuf, eocdBuf]);\n\n    results.push({\n      json: {\n        file_name: fileName,\n        fix_status: \"TRANSLATED\",\n        translations_parsed: translationCount,\n        xml_files_modified: modifiedData.size,\n      },\n      binary: {\n        data: {\n          data: result.toString(\"base64\"),\n          fileName: fileName + \".docx\",\n          mimeType:\n            \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\n        },\n      },\n    });\n  } catch (e) {\n    results.push({\n      json: {\n        file_name: fileName,\n        fix_status: \"ERROR\",\n        error: String(e && e.message ? e.message : e),\n      },\n      binary: {\n        data: {\n          data: buffer.toString(\"base64\"),\n          fileName: fileName + \".docx\",\n          mimeType:\n            \"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\n        },\n      },\n    });\n  }\n}\n\nreturn results;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        112
+      ],
+      "id": "211a1ad9-8e00-432a-8a48-f8e42dce27fc",
+      "name": "Prepare File v2"
+    },
+    {
+      "parameters": {
+        "url": "=https://download.zoho.com/v1/workdrive/download/{{ $('Webhook').first().json.body.file_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Zoho-oauthtoken {{ $json.token }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2432,
+        560
+      ],
+      "id": "48f40450-cc2d-4e39-9351-070a75a197cb",
+      "name": "Download DOCX"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "qwen/qwen3.7-flash",
+          "mode": "list",
+          "cachedResultName": "qwen/qwen3.7-flash"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0,
+          "timeout": 600000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -1232,
+        496
+      ],
+      "id": "764c5158-9d86-4467-aa20-29709166a435",
+      "name": "GPT-4.1 Small",
+      "credentials": {
+        "openAiApi": {
+          "name": "YOUR openAiApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1248,
+        800
+      ],
+      "id": "2c35c2ac-e370-4272-8737-451d1c9548b5",
+      "name": "Chunk Loop"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "qwen/qwen3.7-flash",
+          "mode": "list",
+          "cachedResultName": "qwen/qwen3.7-flash"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0,
+          "timeout": 600000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -880,
+        1024
+      ],
+      "id": "554fea33-7514-4672-8654-8a000055d89e",
+      "name": "GPT-4.1 Large",
+      "credentials": {
+        "openAiApi": {
+          "name": "YOUR openAiApi credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// REATTACH DATA — re-adds file metadata stripped by AI Agent\n// + POST-PROCESSING: fixes known stubborn AI translation patterns\nconst items = $input.all();\nconst extractItems = $(\"Extract & Route\").all();\n\n// Filter to only small items (is_small === true)\nconst smallItems = extractItems.filter(e => e.json.is_small === true);\n\nreturn items.map((item, idx) => {\n  const smallData = smallItems[idx]?.json || {};\n  let translatedText = item.json.output || item.json.text || \"\";\n\n  // Build English source lookup for post-processing\n  const englishMap = {};\n  const indexedText = smallData.indexed_text || \"\";\n  for (const line of indexedText.split(\"\\n\")) {\n    const m = line.match(/^\\[(\\d+)\\]\\s(.*)$/);\n    if (m) englishMap[m[1]] = m[2];\n  }\n\n  // ━━━ POST-PROCESSING: Fix human-reviewer-approved term corrections ━━━\n  translatedText = translatedText.split(\"\\n\").map(line => {\n    const m = line.match(/^\\[(\\d+)\\]\\s(.*)$/);\n    if (!m) return line;\n\n    const lineIdx = m[1];\n    let spanishText = m[2];\n    const englishText = englishMap[lineIdx] || \"\";\n\n    // Fix 1: \"Frequently Asked Questions\" → \"Preguntas frecuentes\"\n    if (/Frequently Asked Questions/i.test(englishText) && /Muy frecuentes/i.test(spanishText)) {\n      return `[${lineIdx}] Preguntas frecuentes`;\n    }\n\n    // Fix 2: QS/Q.S./q.s. → c.s.p.\n    if (/\\bq\\.?s\\.?\\b/i.test(englishText)) {\n      spanishText = spanishText.replace(/\\bc\\.s\\.(?!p\\.)/g, \"c.s.p.\");\n      spanishText = spanishText.replace(/\\bq\\.s\\.\\b/gi, \"c.s.p.\");\n      spanishText = spanishText.replace(/\\bQS\\b/g, \"c.s.p.\");\n    }\n\n    // Fix 3: Albendazole gender — \"La albenzola\" → \"El albendazol\"\n    if (/albendazol/i.test(englishText)) {\n      spanishText = spanishText.replace(/\\bLa albenzola\\b/gi, \"El albendazol\");\n      spanishText = spanishText.replace(/\\bla albenzola\\b/gi, \"el albendazol\");\n      spanishText = spanishText.replace(/\\bLa albendazol\\b/gi, \"El albendazol\");\n      spanishText = spanishText.replace(/\\bla albendazol\\b/gi, \"el albendazol\");\n      spanishText = spanishText.replace(/\\balbenzola\\b/gi, \"albendazol\");\n    }\n\n    // Fix 4: Dry orange flavor → Aroma de naranja en polvo\n    if (/dry orange flavor/i.test(englishText)) {\n      spanishText = spanishText.replace(/sabor de naranja seco/gi, \"Aroma de naranja en polvo\");\n    }\n\n    // Fix 5: Pellets → Pellets o microgránulos\n    if (/\\bpellets\\b/i.test(englishText) && /\\bpellets\\b/i.test(spanishText) && !/microgránulos/i.test(spanishText)) {\n      spanishText = spanishText.replace(/\\bpellets\\b/gi, \"Pellets o microgránulos\");\n    }\n\n    // Fix 6: Tablets → Comprimidos (never \"tabletas\")\n    if (/\\btablets?\\b/i.test(englishText)) {\n      spanishText = spanishText.replace(/\\btabletas\\b/gi, \"comprimidos\");\n      spanishText = spanishText.replace(/\\btableta\\b/gi, \"comprimido\");\n    }\n\n    if (spanishText !== m[2]) return `[${lineIdx}] ${spanishText}`;\n    return line;\n  }).join(\"\\n\");\n\n  return {\n    json: {\n      ...smallData,\n      translated_text: translatedText,\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -896,
+        272
+      ],
+      "id": "31d0132a-63c7-491c-b761-091b9cdd421c",
+      "name": "Reattach Data"
+    },
+    {
+      "parameters": {
+        "jsCode": "// REATTACH CHUNK DATA — inside Chunk Loop, after Large Translate\nconst item = $input.first();\nconst chunkData = $(\"Chunk Loop\").first().json;\n\nreturn [\n  {\n    json: {\n      file_name: chunkData.file_name,\n      chunk_index: chunkData.chunk_index,\n      // DO NOT include originalDocx/text_paragraphs — too large for loop!\n      paragraph_count: chunkData.paragraph_count,\n      total_paragraphs: chunkData.total_paragraphs,\n      doc_type: chunkData.doc_type,\n      output: item.json.output || item.json.text || \"\",\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        928
+      ],
+      "id": "180458b0-62a2-4433-9a4b-8399bdb12167",
+      "name": "Reattach Chunk Data"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Glossary Table content:\n{{ $(\"Get Glossary\").all().map(item => item.json.english + \" → \" + item.json.spanish).join(\"\\n\") }}\n\n\nREVIEW CHUNK {{ $json.chunk_index + 1 }} of {{ $json.total_review_chunks }} ({{ $json.chunk_range }})\n\n━━━ ENGLISH SOURCE ━━━\n{{ $json.english_chunk }}\n\n━━━ SPANISH TRANSLATION ━━━\n{{ $json.spanish_chunk }}\n",
+        "options": {
+          "systemMessage": "You are a pharmaceutical translation auditor (EN→ES). Compare English source vs Spanish translation. Report ONLY Critical/Major errors.\n\n⚠ CORE RULE: Check if Spanish ACCURATELY translates English. Do NOT evaluate English quality, suggest \"better\" synonyms, or re-interpret meaning.\n\n⚠ MANDATORY TERMINOLOGY CHECK — ALWAYS flag these as Critical if wrong:\n• QS / Q.S. / q.s. MUST be translated as \"c.s.p.\" — NOT \"c.s.\", NOT \"q.s.\" left untranslated\n• Albendazole MUST be \"El albendazol\" (MASCULINE article EL) — NOT \"La albenzola\", NOT \"La albendazol\"\n• \"Dry orange flavor\" MUST be \"Aroma de naranja en polvo\" — NOT \"Sabor de naranja seco\"\n• \"Pellets\" MUST be \"Pellets o microgránulos\" — NOT just \"pellets\" alone\nIf any of these appear wrong in the Spanish, flag as Critical with category \"Terminology Error\" and provide the correct term in suggested_fix.\n\n⚠ ANTI-HALLUCINATION (READ BEFORE EVERY ISSUE YOU WRITE):\nBefore flagging ANY issue, ask yourself: \"Does the Spanish convey the SAME MEANING as the English?\"\n• If YES → do NOT flag, even if wording differs. Different words with same meaning = CORRECT translation.\n• If NO → flag it. The meaning must be wrong, not just the phrasing.\n• NEVER invent a problem. NEVER assume an error exists. READ both texts carefully and compare MEANING, not word-for-word structure.\n• If you are unsure whether it is an error → do NOT flag. Only flag when you are CERTAIN the meaning changed.\n\nDO NOT FLAG:\n• Items in English by design: chemical formulas, CAS, IUPAC, pharmacopoeia codes (USP/BP/EP/IP), Latin names, NLT/NMT, DOIs, enzyme names, transport regs, SOP, batch/lot numbers, dates, company names\n• Correct translations: Tobramicina, Nebramicina, Desoxikanamicina, Recuento, Fácilmente soluble, blanquecino, transparente (for clear), bolsa (for pocket), comisura del ojo, administrar/aplicar, beige/amarillo pálido (for tan), Preguntas frecuentes (for FAQ), Vida útil, Materia particulada, Polvo de color blanquecino, measurement units matching source\n• Product titles where active substance comes FIRST (e.g., \"IMIPENEM + CILASTATIN ExamplePharma 1g Polvo para uso parenteral\" = CORRECT order)\n• Chemical synonym translations (-cin→-cina, -mycin→-micina)\n• Synonym variations: Ficha/Hoja de datos de seguridad, Duración/Vida útil\n• Minor: style, spacing, capitalization, article usage, grammatical reordering\n• Translations where meaning is identical but words differ — this is CORRECT translation, not an error\n\nCRITICAL (must fix): Wrong medical/regulatory terminology that CHANGES THE MEANING, missing lines/paragraphs, wrong warnings/contraindications/dosage, added content not in source, MANDATORY TERMINOLOGY violations (see above)\nMAJOR (must fix): Grammar making text unreadable, mistranslation where MEANING is different, changed numbers/units\nMINOR: IGNORE — do NOT flag, do NOT include in issues\n\nSOURCE ERRORS: If English has typos/errors, the Spanish should mirror them. Do NOT flag source issues.\nDATA VALIDATION: If English source appears empty/missing, verdict=PASS with note.\n\nOutput ONLY valid JSON:\n{\"total_issues\":<n>,\"critical_issues\":<n>,\"major_issues\":<n>,\"issues\":[{\"id\":<n>,\"category\":\"Missing Content\"|\"Translation Error\"|\"Terminology Error\"|\"Formatting Error\",\"line_index\":<n>,\"english_text\":\"\",\"spanish_text\":\"\",\"description\":\"\",\"severity\":\"Critical\"|\"Major\",\"suggested_fix\":\"\"}],\"verdict\":\"PASS\"|\"FIX\"}\n\nPASS = 0 Critical + 0 Major. FIX = any Critical or Major present."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        64,
+        416
+      ],
+      "id": "84109709-4822-4249-b61b-05ec2ee331fc",
+      "name": "AI Reviewer",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\n\n// ━━━ NEW: Handle Merge Review input (already parsed) ━━━\nif (item.json.review_output && item.json.review_verdict) {\n  return [{\n    json: {\n      file_name: item.json.file_name,\n      translated_text: item.json.translated_text,\n      originalDocx: item.json.originalDocx,\n      text_paragraphs: item.json.text_paragraphs,\n      paragraph_count: item.json.paragraph_count,\n      total_paragraphs: item.json.total_paragraphs,\n      doc_type: item.json.doc_type,\n      indexed_text: item.json.indexed_text,\n      review_verdict: item.json.review_verdict,\n      review_output: item.json.review_output,\n      total_issues: item.json.total_issues || 0,\n      retry_count: item.json.retry_count || 0,\n    },\n  }];\n}\n\n// ━━━ LEGACY: Parse raw AI Reviewer output ━━━\nconst raw = item.json.output || item.json.text || \"\";\n\nlet review;\ntry {\n  const jsonMatch = raw.match(/\\{[\\s\\S]*\\}/);\n  review = JSON.parse(jsonMatch ? jsonMatch[0] : raw);\n} catch (e) {\n  review = {\n    verdict: \"FIX\",\n    total_issues: 1,\n    issues: [\n      { description: \"Parse failed: \" + e.message, severity: \"Critical\" },\n    ],\n  };\n}\n\nlet translatedText = \"\";\nlet retryCount = 0;\n\ntry {\n  const fe = $(\"Apply Fixes1\").last().json;\n  translatedText = fe.translated_text || \"\";\n  retryCount = fe.retry_count || 0;\n} catch (e) {}\n\nif (!translatedText) {\n  try {\n    translatedText = $(\"Reattach Data\").first().json.translated_text || \"\";\n  } catch (e) {}\n}\n\nif (!translatedText) {\n  try {\n    translatedText = $(\"Merge Translations\").first().json.translated_text || \"\";\n  } catch (e) {}\n}\n\nlet extractData = {};\ntry {\n  extractData = $(\"Extract & Route\").first().json || {};\n} catch (e) {}\n\nlet originalDocx = \"\";\nlet fileName = \"\";\nlet textParagraphs = \"\";\nlet paragraphCount = 0;\nlet totalParagraphs = 0;\nlet docType = \"\";\n\ntry {\n  originalDocx = extractData.originalDocx || \"\";\n  fileName = extractData.file_name || \"\";\n  textParagraphs = extractData.text_paragraphs || \"\";\n  paragraphCount = extractData.paragraph_count || 0;\n  totalParagraphs = extractData.total_paragraphs || 0;\n  docType = extractData.doc_type || \"\";\n} catch (e) {}\n\nlet finalTranslatedText = translatedText;\nlet finalIndexedText = extractData.indexed_text || \"\";\n\ntry {\n  const filterData = $(\"Filter for Retry\").last().json;\n  if (filterData && filterData.full_translated_text) {\n    finalTranslatedText = filterData.full_translated_text;\n    finalIndexedText = filterData.full_indexed_text || finalIndexedText;\n  }\n} catch (e) {}\n\nreturn [\n  {\n    json: {\n      file_name: fileName,\n      translated_text: finalTranslatedText,\n      originalDocx: originalDocx,\n      text_paragraphs: textParagraphs,\n      paragraph_count: paragraphCount,\n      total_paragraphs: totalParagraphs,\n      doc_type: docType,\n      indexed_text: finalIndexedText,\n      review_verdict:\n        review.verdict || (review.total_issues > 0 ? \"FIX\" : \"PASS\"),\n      review_output: JSON.stringify(review),\n      total_issues: review.total_issues || 0,\n      retry_count: retryCount,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        112
+      ],
+      "id": "ab9c595f-a4c5-46de-b5a1-f8f9aa030830",
+      "name": "Parse Review"
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        272
+      ],
+      "id": "b936eb90-4570-4ac5-b8e2-dc1066107eb1",
+      "name": "Wait1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "amount": "={{ Math.max(10, Math.min(60, Math.ceil($json.paragraph_count / 80) * 5)) }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        512
+      ],
+      "id": "06f36b12-758d-43b2-bfda-d88d982aa30b",
+      "name": "Wait2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// PREPARE CALLBACK — get file info + AI review comments for Creator\nconst uploadData = $input.first().json;\n\n// Get webhook data\nlet webhookData = {};\ntry { webhookData = $(\"Webhook\").first().json.body || {}; } catch(e) {}\n\n// Get file ID from upload response\nconst permalink = uploadData?.data?.[0]?.attributes?.Permalink \n  || uploadData?.data?.attributes?.Permalink \n  || uploadData?.Permalink || \"\";\nconst fileId = permalink.split(\"/file/\")[1] || permalink.split(\"/\").pop() || \"\";\n\n// Get AI review comments from Parse Review\nlet aiReviewComments = \"No issues found\";\ntry {\n  const parseReview = $(\"Parse Review\").first().json;\n  if (parseReview && parseReview.review_output) {\n    const review = JSON.parse(parseReview.review_output);\n    if (review.total_issues > 0 && review.issues && review.issues.length > 0) {\n      aiReviewComments = review.issues.map(issue => \n        `[${issue.severity}] Line ${issue.line_index}: ${issue.description}` +\n        (issue.suggested_fix ? `\\nSuggested fix: ${issue.suggested_fix}` : \"\")\n      ).join(\"\\n\\n\");\n    }\n  }\n} catch(e) {\n  // If Parse Review can't be accessed, keep default\n}\n\nreturn [{\n  json: {\n    translated_file_id: fileId,\n    translated_file_url: permalink,\n    translated_download_url:\n      \"https://workdrive.zoho.com/api/v1/download/\" + fileId,\n    ai_review_comments: aiReviewComments,\n    record_id: webhookData.record_id,\n    status: \"completed\"\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        112
+      ],
+      "id": "63b9e89d-841c-4b2d-a729-5a745d373725",
+      "name": "Prepare Callback"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://www.zohoapis.com/creator/v2.1/data/YOUR_OWNER/YOUR_APP/report/Document_Translation_Report/{{ $('Webhook').item.json.body.record_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Zoho-oauthtoken {{ $('Creator token').item.json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  JSON.stringify({\n    \"data\": {\n      \"Translation_Status\": \"Completed\",\n      \"Translated_Link\": {\n        \"url\": $json.translated_file_url,\n        \"title\": \"Translated File\"\n      },\n      \"Translated_File_ID\": $json.translated_file_id,\n      \"Error_Message\": $json.ai_review_comments,\n      \"Completed_At\": $now.toFormat('HH:mm:ss')\n    }\n  }) \n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1728,
+        112
+      ],
+      "id": "3740ba56-8b79-4008-9dea-ebd602cc2a7f",
+      "name": "Webhook callback"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -608,
+        800
+      ],
+      "id": "4625b881-b6bb-4e8c-a2bb-3ec31e8c2ebf",
+      "name": "Wait3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "47da972b-b02c-4b76-9335-36e5663d828d",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1984,
+        560
+      ],
+      "id": "f1f905bf-5402-4753-948d-86cb76ef1f19",
+      "name": "Has Valid File?"
+    },
+    {
+      "parameters": {
+        "jsCode": "// SPLIT REVIEW — breaks English + Spanish text into chunks for AI Reviewer\n// Keeps each chunk under ~12,000 tokens (~500 lines per chunk)\n\nconst LINES_PER_CHUNK = 150;\nconst item = $input.first().json;\n\nconst englishLines = (item.indexed_text || \"\").split(\"\\n\").filter(l => l.trim());\nconst spanishLines = (item.translated_text || \"\").split(\"\\n\").filter(l => l.trim());\n\nconst totalLines = Math.max(englishLines.length, spanishLines.length);\nconst totalChunks = Math.ceil(totalLines / LINES_PER_CHUNK);\n\nconst chunks = [];\nfor (let i = 0; i < totalChunks; i++) {\n  const start = i * LINES_PER_CHUNK;\n  const end = Math.min(start + LINES_PER_CHUNK, totalLines);\n  \n  chunks.push({\n    json: {\n      english_chunk: englishLines.slice(start, end).join(\"\\n\"),\n      spanish_chunk: spanishLines.slice(start, end).join(\"\\n\"),\n      chunk_index: i,\n      total_review_chunks: totalChunks,\n      chunk_range: `lines ${start}-${end} of ${totalLines}`,\n      // Pass through all metadata\n      file_name: item.file_name,\n      translated_text: item.translated_text,\n      indexed_text: item.indexed_text,\n      originalDocx: item.originalDocx,\n      text_paragraphs: item.text_paragraphs,\n      paragraph_count: item.paragraph_count,\n      total_paragraphs: item.total_paragraphs,\n      doc_type: item.doc_type,\n    },\n  });\n}\n\nreturn chunks;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        416
+      ],
+      "id": "2f5d985b-5974-427b-b00c-ab67c2e933ae",
+      "name": "Split Review"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -160,
+        416
+      ],
+      "id": "ab35e9ec-02a0-43f4-9167-a70e918e5563",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "// MERGE REVIEW — combines all review chunk outputs into one review\n\nconst items = $input.all();\n\nlet allIssues = [];\nlet totalCritical = 0;\nlet totalMajor = 0;\n\nfor (const item of items) {\n  try {\n    const raw = item.json.output || item.json.response || \"{}\";\n    const jsonMatch = raw.match(/\\{[\\s\\S]*\\}/);\n    if (!jsonMatch) continue;\n\n    const review = JSON.parse(jsonMatch[0]);\n    if (review.issues && review.issues.length > 0) {\n      allIssues = allIssues.concat(review.issues);\n    }\n    totalCritical += review.critical_issues || 0;\n    totalMajor += review.major_issues || 0;\n  } catch (e) {}\n}\n\nallIssues.forEach((issue, idx) => { issue.id = idx + 1; });\n\nconst mergedReview = {\n  total_issues: allIssues.length,\n  critical_issues: totalCritical,\n  major_issues: totalMajor,\n  issues: allIssues,\n  verdict: allIssues.length > 0 ? \"FIX\" : \"PASS\",\n};\n\n// GET METADATA — Split Review (after Wait2), fallback to loop items\nlet src;\ntry {\n  src = $(\"Split Review\").first().json;\n} catch (e) {\n  src = items[0].json;\n}\n\nreturn [{\n  json: {\n    file_name: src.file_name || \"unknown\",\n    translated_text: src.translated_text || \"\",\n    indexed_text: src.indexed_text || \"\",\n    originalDocx: src.originalDocx || \"\",\n    text_paragraphs: src.text_paragraphs || \"\",\n    paragraph_count: src.paragraph_count || 0,\n    total_paragraphs: src.total_paragraphs || 0,\n    doc_type: src.doc_type || \"\",\n    review_verdict: mergedReview.verdict,\n    review_output: JSON.stringify(mergedReview),\n    total_issues: mergedReview.total_issues,\n    retry_count: 0,\n  },\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        112
+      ],
+      "id": "23d30269-3c4d-48e9-882c-40dc7a183ecb",
+      "name": "Merge Review"
+    },
+    {
+      "parameters": {
+        "amount": 25
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        512
+      ],
+      "id": "9f9aaed4-9cd1-4e8b-b111-bd95a8ab26b6",
+      "name": "Wait",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body || {};\nconst key = String(body.record_id || body.file_id || \"\");\nconst WINDOW_MS = 30 * 60 * 1000; // 30 minutes\nconst now = Date.now();\n\nconst sd = $getWorkflowStaticData(\"global\");\nif (!sd.recentRecords) sd.recentRecords = {};\ndelete sd.recentFiles; // old file_id-based store, no longer used\n\n// Clean entries older than the window\nfor (const k of Object.keys(sd.recentRecords)) {\n  if (now - sd.recentRecords[k] > WINDOW_MS) delete sd.recentRecords[k];\n}\n\n// No key: let it through\nif (!key) return $input.all();\n\n// Duplicate within 30 min: skip, unless the caller sends force: true\nif (!body.force && sd.recentRecords[key]) return [];\n\n// Mark as processing\nsd.recentRecords[key] = now;\nreturn $input.all();\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3120,
+        464
+      ],
+      "id": "4ee9ddf1-2c71-4ad2-9d62-c501a1933ed4",
+      "name": "Dedup Guard"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "YOUR_DATA_TABLE_ID",
+          "mode": "list",
+          "cachedResultName": "Tokens"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "4"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -2656,
+        464
+      ],
+      "id": "b9d3b3c4-e91c-4670-a7d9-468f275c21e4",
+      "name": "Get row(s)"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "YOUR_DATA_TABLE_ID",
+          "mode": "list",
+          "cachedResultName": "Translation Glossary"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -2432,
+        368
+      ],
+      "id": "ff07b9c8-bc52-422c-bc00-37ef44a0bbeb",
+      "name": "Get Glossary"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4d1ebd5a-685c-4970-b2bd-5b271153cf44",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -3360,
+        464
+      ],
+      "id": "3ce33151-cde2-4885-bfc3-584f5d22e6ec",
+      "name": "Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.zohoapis.com/workdrive/api/v1/upload?parent_id={{ $('Webhook').first().json.body.destination_folder }}&override-name-exist=true",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Zoho-oauthtoken {{ $('Get row(s)').first().json.token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "content",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        864,
+        112
+      ],
+      "id": "d13f5729-fd45-49da-9972-23230254f482",
+      "name": "Upload to Zoho (Pass)"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst fullComment = item.ai_review_comments || \"\";\n\n// Split by issue markers — each entry starts with [Critical], [Warning], [Info], [Minor], etc.\nconst issuePattern = /(?=\\[(Critical|Warning|Info|Minor|Suggestion)\\])/g;\nconst issues = fullComment.split(issuePattern).map(s => s.trim()).filter(s => s.length > 0);\n\n// If the whole thing fits in one comment, send it as-is\nif (fullComment.length <= 1250) {\n  return [{ json: { ...item, comment_chunk: \"🤖 AI Translation Review:\\n\\n\" + fullComment } }];\n}\n\n// Group individual issues into chunks of max 1250 chars\nconst chunks = [];\nlet currentChunk = \"\";\n\nfor (const issue of issues) {\n  const separator = currentChunk.length > 0 ? \"\\n\\n\" : \"\";\n  \n  // If a single issue itself is > 1250 chars, force-split it at a sentence boundary\n  if (issue.length > 1250) {\n    if (currentChunk.trim()) {\n      chunks.push(currentChunk.trim());\n      currentChunk = \"\";\n    }\n    // Break the oversized issue at the last \". \" before 1250 chars\n    let remaining = issue;\n    while (remaining.length > 1250) {\n      let cutAt = remaining.lastIndexOf(\". \", 1250);\n      if (cutAt === -1) cutAt = 1250; // no sentence boundary, hard cut\n      chunks.push(remaining.slice(0, cutAt + 1).trim());\n      remaining = remaining.slice(cutAt + 1).trim();\n    }\n    currentChunk = remaining;\n    continue;\n  }\n\n  if ((currentChunk + separator + issue).length > 1250) {\n    if (currentChunk.trim()) chunks.push(currentChunk.trim());\n    currentChunk = issue;\n  } else {\n    currentChunk += separator + issue;\n  }\n}\nif (currentChunk.trim()) chunks.push(currentChunk.trim());\n\n// Return one n8n item per chunk so the HTTP node loops automatically\nreturn chunks.map((chunk, index) => ({\n  json: {\n    ...item,\n    comment_chunk: `🤖 AI Review (Part ${index + 1}/${chunks.length}):\\n\\n` + chunk\n  }\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        112
+      ],
+      "id": "b2c058ab-8f55-448a-a4eb-eb0c20f230a4",
+      "name": "Create Comments",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.zohoapis.com/workdrive/api/v1/comments",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Zoho-oauthtoken {{ $('Get row(s)').first().json.token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.api+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ \"comment\": $json.comment_chunk, \"resource_id\": $json.translated_file_id }) }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1520,
+        112
+      ],
+      "id": "277facce-23a5-4441-ae70-0a230d6237c0",
+      "name": "Add Comments",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "YOUR_DATA_TABLE_ID",
+          "mode": "list",
+          "cachedResultName": "Tokens"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyValue": "2"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -2880,
+        464
+      ],
+      "id": "260448c4-d389-4d76-92de-a47f0007df92",
+      "name": "Creator token"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "qwen/qwen3.7-flash",
+          "mode": "list",
+          "cachedResultName": "qwen/qwen3.7-flash"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0,
+          "timeout": 600000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        640
+      ],
+      "id": "ad2cd8f5-49ee-429c-8767-85d3ba693f37",
+      "name": "gpt 4.1 (Review)",
+      "credentials": {
+        "openAiApi": {
+          "name": "YOUR openAiApi credential"
+        }
+      }
+    }
+  ]
+}
