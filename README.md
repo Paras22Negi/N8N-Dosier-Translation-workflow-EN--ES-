@@ -11,7 +11,9 @@ Two entry points share one pipeline:
 | **Library (admin)** | Regulatory team, in bulk | Document-library record in Zoho Creator | [`workflows/admin-library-translation.json`](workflows/admin-library-translation.json) |
 | **Self-service form** | Anyone in the organisation | Zoho Creator form: paste a WorkDrive link, get the Spanish file back | [`workflows/self-service-form-translation.json`](workflows/self-service-form-translation.json) |
 
-> **Demo video:** _coming soon_ <!-- DEMO_LINK -->
+> **Demo video:** 
+https://github.com/user-attachments/assets/4f384915-a1f1-422d-b83b-60ea558681ce
+ <!-- DEMO_LINK -->
 
 ---
 
