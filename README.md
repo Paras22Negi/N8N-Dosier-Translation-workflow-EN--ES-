@@ -71,7 +71,7 @@ Full node-by-node walkthrough: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
   - repairs reversed NLT/NMT (not less than / not more than) limits
   - flags changed numbers, count mismatches and untranslated lines
 - **Reviewer-approved term fixes.** Corrections a human reviewer has approved are applied only when the English source confirms them, e.g. *Tablets → Comprimidos*, *Vial → vial (never frasco)*, and a biconvex/biconcave guard.
-- **Second-model review** of every 150-line block. Its findings go back to the requester as comments.
+- **Second-model review** of every 150-line block. Its findings are written back to the Zoho Creator record next to the translated file, so the requester sees what to double-check.
 - **Dedup guard.** Workflow static data drops duplicate webhook triggers within a 30-minute window.
 
 **Self-service intake with validation** ([`zoho-creator/`](zoho-creator/))
@@ -106,6 +106,33 @@ docs/            architecture walkthrough and project evolution (v1 → current)
 
 Started as a Flask + MyMemory prototype and went through four architectures before the current one.
 See [docs/EVOLUTION.md](docs/EVOLUTION.md) for what changed at each step and why.
+
+## Side note: experience and pathway
+
+**First approach**
+- The Flask prototype (Feb 2026) showed me how much DOCX formatting lives outside the text. Table borders were defined only in the Word table style, empty paragraphs split neighbouring tables apart, cell widths drifted as text length changed, and a plain text replace dropped run formatting. I fixed each of these in code. The free machine-translation API stayed the weak point: it sometimes echoed text back in English, handled short fragments such as table headers badly, and did not know pharma terms. Adding every mistranslated term to the glossary would have been whack-a-mole, so I moved to an LLM.
+- The early LLM version (Mar 2026) was built around one product's dossier: 78 files across patient leaflets, product-characteristics summaries, literature reviews and safety data sheets.
+- That version wrote translations back by matching text. It used a multi-pass replacement engine (exact, normalised, substring, then direct `<w:t>` edits), backed by a hard-coded "safety net" of 150+ headings, drug names and product titles. Word often splits one phrase across several runs, so matches kept failing. Index-based write-back (v3) replaced both the engine and the dictionary.
+
+**What broke in testing**
+- In a 5-file comparison against human-approved translations (7 Mar 2026), 3 files still failed. The model had left whole product titles in English and left "and" between drug names that were already in Spanish, and some paragraphs went missing. The automatic fix step could not repair this: it searched the XML for the exact English phrase, the phrase was split across runs, and so the fix was never applied.
+
+**Tried and dropped**
+- In March I designed and built an automatic re-translation loop. The reviewer returned the line numbers it flagged, only those lines were re-translated and then re-checked, with up to 3 retries before the file went to a human-review folder. In practice it made results worse: re-translating a flagged line often turned a translation that was already correct into something different. The loop is gone from the 14 Apr 2026 version, and since then the reviewer only reports. Lesson: a second pass by the same kind of model is not automatically a correction.
+- I also costed fine-tuning a smaller model (12 Mar 2026). The plan was to train on approved translations paired with their English source. It never went live. The workflow still runs general models, steered by the prompt, the glossary table and the code checks.
+
+**Trade-offs I chose**
+- To cut cost, I compressed the prompts (compact glossary, no repeated rules) by about 40% (12 Mar 2026). I also made the system prompts fully static and moved everything that changes per file (glossary, document type, chunk details, the numbered lines) into the user message, so provider prompt caching could apply.
+- The library version downloads the source through the pre-authenticated document link that Zoho already sends. Adding `?directDownload=true` makes it return the file instead of a preview page, so that step needs no OAuth. An earlier plan had Deluge download the file and push it to the webhook; I dropped it. The self-service form downloads differently: from WorkDrive by file ID, with an OAuth token.
+- I added fixed 25–60 s waits between AI calls to avoid rate-limit errors while the workflow ran on OpenAI models. The library version still has them. The self-service form already runs with two of them switched off.
+
+**What I learned**
+- Even with no npm packages, the workflow needs one server setting. On self-hosted n8n, the hand-written zip reader only runs once Code nodes are allowed the built-in `zlib` module (`NODE_FUNCTION_ALLOW_BUILTIN=zlib`).
+- This was my first workflow, and its prompt style held up. In Dec 2026 I reversed the translate prompt (indexed lines, locked glossary) to Spanish → English to produce the English reading copy in my artwork generation workflow, and it worked on the first test.
+
+**Where it could go next**
+- Bring the self-service form up to the library version's model setup. It still runs a single model (Qwen) with no fallback, and its large-file translate step has no retry.
+- Revisit the March fine-tuning plan, using approved translations paired with their English source as training data.
 
 ## Note on this repository
 

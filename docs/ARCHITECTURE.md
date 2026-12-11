@@ -21,7 +21,7 @@ they report back (section 7).
 
 ## 3. Extract & route (`src/extract-route.js`)
 
-1. Downloads the DOCX and unzips it in memory (`zlib`, a hand-written central-directory reader; no npm packages, so it runs on n8n Cloud and self-hosted alike).
+1. Downloads the DOCX and unzips it in memory (`zlib`, a hand-written central-directory reader; no npm packages). On self-hosted n8n, Code nodes must be allowed the built-in module: `NODE_FUNCTION_ALLOW_BUILTIN=zlib`.
 2. Reads `word/document.xml` and indexes every paragraph that contains text.
 3. Detects the document type from the content (CoA, MSDS, PIL, SmPC, etc.).
 4. Builds a **context summary**: the first 100 and last 30 paragraphs. Every chunk gets this summary, so a chunk in the middle of a document still knows what product and document type it belongs to.
@@ -66,4 +66,4 @@ they report back (section 7).
 
 - Upload to the destination WorkDrive folder.
 - **Library version:** updates the document-library record with the file link and review summary.
-- **Form version:** updates the form record (status, translated link, completed time) and **posts reviewer findings as WorkDrive comments** (`src/form-create-comments.js`), so the requester sees what to double-check.
+- **Form version:** updates the form record (status, translated link, completed time) and writes the reviewer findings into the record's message field, so the requester sees what to double-check. A step that would also post them as WorkDrive comments (`src/form-create-comments.js`) is in the export but switched off.

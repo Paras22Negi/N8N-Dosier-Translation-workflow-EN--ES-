@@ -1,5 +1,5 @@
 // n8n Code node: "Split Chunks"
-// SPLIT CHUNKS — breaks large file into ~80 paragraph chunks for translation loop
+// SPLIT CHUNKS — breaks large file into 120-paragraph chunks for translation loop
 
 const items = $input.all();
 const results = [];
